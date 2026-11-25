@@ -5,10 +5,7 @@
     "module": "commonjs",
     "moduleResolution": "bundler",
     "jsx": "react",
-    "types": [
-      "jest",
-      "node"
-    ]
+    "types": ["jest", "node"]
   },
   "include": [
     "jest.config.ts",
