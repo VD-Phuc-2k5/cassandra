@@ -2,7 +2,10 @@
   "name": "@order-history-cassandra/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "prepare": "husky",
+    "lint:rust": "pnpm exec nx lint order-history-api"
+  },
   "private": true,
   "dependencies": {
     "next": "~16.4.1",
@@ -10,6 +13,8 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
     "@eslint/js": "^9.8.0",
     "@next/eslint-plugin-next": "^16.1.6",
     "@nx/eslint": "24.0.6",
@@ -35,10 +40,13 @@
     "eslint-plugin-jsx-a11y": "6.10.1",
     "eslint-plugin-react": "^7.35.0",
     "eslint-plugin-react-hooks": "5.0.0",
+    "husky": "^9.1.7",
     "jest": "~30.3.0",
     "jest-environment-jsdom": "~30.3.0",
     "jest-util": "~30.3.0",
+    "lint-staged": "^17.6.2",
     "nx": "24.0.6",
+    "prettier": "^3.10.1",
     "ts-jest": "^29.4.7",
     "ts-node": "10.9.1",
     "tslib": "^2.3.0",
