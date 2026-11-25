@@ -5,7 +5,12 @@
 - Định dạng lỗi chung:
 
 ```json
-{ "error": { "code": "CONFLICT", "message": "Email lan@example.vn đã được sử dụng" } }
+{
+  "error": {
+    "code": "CONFLICT",
+    "message": "Email lan@example.vn đã được sử dụng"
+  }
+}
 ```
 
 | HTTP | code                            | Khi nào                                                       |

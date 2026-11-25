@@ -3,8 +3,7 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "prepare": "husky",
-    "lint:rust": "pnpm exec nx lint order-history-api"
+    "prepare": "husky"
   },
   "private": true,
   "dependencies": {
@@ -16,6 +15,7 @@
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@eslint/js": "^9.8.0",
+    "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
     "@next/eslint-plugin-next": "^16.1.6",
     "@nx/eslint": "24.0.6",
     "@nx/eslint-plugin": "24.0.6",
