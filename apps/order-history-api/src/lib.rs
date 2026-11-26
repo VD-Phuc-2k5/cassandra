@@ -9,3 +9,4 @@
 //! * `infra`        : hạ tầng kết nối Cassandra dùng chung.
 
 pub mod config;
+pub mod error;
