@@ -28,6 +28,21 @@
         "command": "cargo clippy --all-targets --all-features -- -D warnings",
         "cwd": "{projectRoot}"
       }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": {
+        "command": "cargo run",
+        "cwd": "{projectRoot}"
+      }
+    },
+    "format": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cargo fmt",
+        "cwd": "{projectRoot}"
+      }
     }
   }
 }
