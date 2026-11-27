@@ -1,5 +1,8 @@
 //! Tầng Domain: khái niệm nghiệp vụ thuần, không biết gì về HTTP hay Cassandra.
 
+/// Sinh một enum "mã chuỗi" (lưu trong DB dạng text, trao đổi JSON dạng chuỗi in hoa)
+/// kèm: danh sách `ALL`, `as_str()`, `Display`, `FromStr` và schema OpenAPI.
+/// Dùng chung cho OrderStatus, PaymentMethod, Role => không lặp lại cùng một đoạn code 3 lần (DRY).
 macro_rules! string_enum {
     (
         $(#[$meta:meta])*

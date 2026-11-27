@@ -1,3 +1,9 @@
+//! Danh mục sản phẩm cố định (quản lý sản phẩm nằm NGOÀI phạm vi đề tài).
+//!
+//! Backend tự tính đơn giá & thành tiền từ danh mục này — không tin giá do client gửi.
+//! Khi tạo đơn, tên và giá được "chụp" (snapshot) vào order_items_by_order nên đổi
+//! danh mục về sau không làm sai lịch sử.
+
 use serde::Serialize;
 use utoipa::ToSchema;
 

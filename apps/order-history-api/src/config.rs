@@ -1,4 +1,4 @@
-//! Cấu hình đọc từ biến môi trường
+//! Cấu hình đọc từ biến môi trường (nguyên tắc 12-factor app).
 
 use scylla::statement::Consistency;
 

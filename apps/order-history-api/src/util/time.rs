@@ -1,21 +1,23 @@
-//! Thời gian, ngày nghiệp vụ và timeuuid.
+//! Thời gian, ngày nghiệp vụ (giờ Việt Nam) và timeuuid.
 
 use std::sync::OnceLock;
 
 use chrono::{DateTime, Duration, FixedOffset, NaiveDate, SubsecRound, TimeZone, Utc};
 use uuid::Uuid;
 
-/// Múi giờ nghiệp vụ: Việt Nam (UTC+7).
+/// Múi giờ nghiệp vụ: Việt Nam (UTC+7, không có giờ mùa hè).
 pub fn vn_tz() -> FixedOffset {
     FixedOffset::east_opt(7 * 3600).expect("offset hợp lệ")
 }
 
 /// Thời điểm hiện tại, làm tròn xuống mili-giây — đúng độ chính xác của kiểu `timestamp`
+/// trong Cassandra. Quan trọng vì `order_date` là clustering key: giá trị dùng để
+/// cập nhật/xóa sau này phải trùng tuyệt đối với giá trị đã lưu.
 pub fn now_ms() -> DateTime<Utc> {
     Utc::now().trunc_subsecs(3)
 }
 
-/// Ngày nghiệp vụ của một thời điểm UTC -> giá trị cột `order_day`.
+/// Ngày nghiệp vụ (theo giờ VN) của một thời điểm UTC -> giá trị cột `order_day`.
 pub fn order_day(ts: DateTime<Utc>) -> NaiveDate {
     ts.with_timezone(&vn_tz()).date_naive()
 }
@@ -30,17 +32,19 @@ pub fn day_start_utc(day: NaiveDate) -> DateTime<Utc> {
         .with_timezone(&Utc)
 }
 
-/// Các ngày trong khoảng [from, to]
+/// Các ngày trong khoảng [from, to] (bao gồm hai đầu).
 pub fn days_inclusive(from: NaiveDate, to: NaiveDate) -> Vec<NaiveDate> {
     std::iter::successors(Some(from), |d| Some(*d + Duration::days(1)))
         .take_while(|d| *d <= to)
         .collect()
 }
 
+/// Node id ngẫu nhiên (sinh 1 lần / tiến trình) cho UUID version 1.
 fn node_id() -> &'static [u8; 6] {
     static NODE: OnceLock<[u8; 6]> = OnceLock::new();
     NODE.get_or_init(|| {
         let b = Uuid::new_v4().into_bytes();
+        // bit multicast = 1: đánh dấu node id ngẫu nhiên, không phải địa chỉ MAC (RFC 4122 §4.5)
         [b[0] | 0x01, b[1], b[2], b[3], b[4], b[5]]
     })
 }
@@ -50,7 +54,7 @@ pub fn new_timeuuid() -> Uuid {
     Uuid::now_v1(node_id())
 }
 
-/// Trích thời điểm từ timeuuid
+/// Trích thời điểm từ timeuuid (tương đương hàm `toTimestamp()` của CQL).
 pub fn timeuuid_to_datetime(id: Uuid) -> Option<DateTime<Utc>> {
     let (secs, nanos) = id.get_timestamp()?.to_unix();
     Utc.timestamp_opt(secs as i64, nanos).single()

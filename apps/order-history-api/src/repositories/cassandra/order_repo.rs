@@ -188,7 +188,7 @@ impl From<LwtOutcome> for CasResult {
     }
 }
 
-// Repository
+// ======================================================================= Repository
 
 pub struct CassandraOrderRepository {
     db: Database,
@@ -298,6 +298,8 @@ impl CassandraOrderRepository {
             db,
         })
     }
+
+    // ---------------------------------------------------------- các mảnh batch dùng lại nhiều nơi
 
     fn add_status_day_row(&self, b: &mut BatchBuilder, o: &Order) {
         b.add(

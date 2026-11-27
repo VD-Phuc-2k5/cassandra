@@ -1,4 +1,4 @@
-//! Trạng thái của đơn hàng
+//! Máy trạng thái của đơn hàng (State Machine).
 //!
 //! ```text
 //! PENDING -> CONFIRMED -> PROCESSING -> SHIPPING -> DELIVERED -> RETURNED
