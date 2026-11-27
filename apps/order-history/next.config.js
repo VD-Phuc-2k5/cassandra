@@ -1,9 +1,22 @@
 //@ts-check
 
+const BACKEND_URL = process.env.BACKEND_URL ?? 'http://localhost:8080';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Next.js options go here
-  // See: https://nextjs.org/docs/app/api-reference/config/next-config-js
+  async rewrites() {
+    return [
+      { source: '/api/:path*', destination: `${BACKEND_URL}/api/:path*` },
+      {
+        source: '/swagger-ui/:path*',
+        destination: `${BACKEND_URL}/swagger-ui/:path*`,
+      },
+      {
+        source: '/api-docs/:path*',
+        destination: `${BACKEND_URL}/api-docs/:path*`,
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;
