@@ -1,1 +1,31 @@
 @import 'tailwindcss';
+
+/* Design token — đổi màu thương hiệu ở một chỗ. */
+@theme {
+  --color-brand-50: #eef4fd;
+  --color-brand-100: #dbe7fa;
+  --color-brand-500: #2f6fd1;
+  --color-brand-600: #1f5fbf;
+  --color-brand-700: #184c99;
+  --color-sidebar: #142240;
+  --color-sidebar-hover: #1d2f55;
+  --color-sidebar-line: #26365c;
+  --font-sans:
+    'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+}
+
+@layer base {
+  html {
+    font-size: 14px;
+  }
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased;
+  }
+  h1 {
+    @apply text-2xl font-semibold;
+  }
+  h2 {
+    @apply mb-3 text-base font-semibold;
+  }
+}
